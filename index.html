@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Vô Danh V45 - Hiếu Vào Bếp 1987</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7a1010"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><style>
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Vô Danh V46 - Hiếu Vào Bếp 1987</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7a1010"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><style>
 #vd-gate{position:fixed;inset:0;z-index:99999;background:#2b0d08;color:#fff7e6;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;font-family:Arial,sans-serif}
 #vd-gate .card{width:100%;max-width:420px;background:#43150c;border:2px solid #d4a017;border-radius:24px;padding:24px;text-align:center;box-sizing:border-box}
 #vd-gate img{width:130px;height:130px;border-radius:50%;border:4px solid #d4a017;object-fit:cover}
@@ -10,14 +10,14 @@
 #vd-msg{min-height:24px;color:#a5d6a7;font-weight:bold}
 body.vd-locked #cx-app{display:none!important}
 body{margin:0;background:#2b0d08}</style></head><body>
-<div id="vd-gate"><div class="card"><img src="icon-512.png" alt="Hiếu Vào Bếp 1987"><h1>VÔ DANH V45</h1><p>Hiếu Vào Bếp 1987<br>Nhập pass đặc quyền để mở app.</p><input id="vd-pass" type="password" placeholder="Pass đặc quyền"><button onclick="vdOpen()">MỞ APP</button><button class="alt" onclick="window.open('https://script.google.com/macros/s/AKfycbzYMGT9Na7D0ea6AdUo2XGDCF1CIgFQh_LUNUHavW9mK-zdTfk4_foEAwW8rS6iSv4/exec','_blank')">GHI TÊN XIN ANH HIẾU DUYỆT</button><button class="alt" id="vd-install" style="display:none">CÀI ĐẶT APP</button><div id="vd-msg"></div></div></div>
+<div id="vd-gate"><div class="card"><img src="icon-512.png" alt="Hiếu Vào Bếp 1987"><h1>VÔ DANH V46</h1><p>Hiếu Vào Bếp 1987<br>Nhập pass đặc quyền để mở app.</p><input id="vd-pass" type="password" placeholder="Pass đặc quyền"><button onclick="vdOpen()">MỞ APP</button><button class="alt" onclick="window.open('https://script.google.com/macros/s/AKfycbzYMGT9Na7D0ea6AdUo2XGDCF1CIgFQh_LUNUHavW9mK-zdTfk4_foEAwW8rS6iSv4/exec','_blank')">GHI TÊN XIN ANH HIẾU DUYỆT</button><button class="alt" id="vd-install" style="display:none">CÀI ĐẶT APP</button><div id="vd-msg"></div></div></div>
 <script>
 var K=["Nzg5MW5pd3VlaWg=", "Mzk5MW5pd25leXV0"],deferred=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;document.getElementById('vd-install').style.display='block';});
 document.getElementById('vd-install').onclick=function(){if(deferred)deferred.prompt();};
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 function ok(p){p=(p||'').trim().toLowerCase();for(var i=0;i<K.length;i++){try{if(atob(K[i]).split('').reverse().join('')===p)return true}catch(e){}}return false}
-function loadApp(){document.getElementById('vd-msg').textContent='Đang mở app...';fetch('vo-danh-v45-offline.html').then(function(r){return r.text()}).then(function(h){document.open();document.write(h);document.close();}).catch(function(e){document.getElementById('vd-msg').textContent='Chưa tải được app, kiểm tra mạng rồi thử lại.';});}
+function loadApp(){document.getElementById('vd-msg').textContent='Đang mở app...';fetch('vo-danh-v46-offline.html').then(function(r){return r.text()}).then(function(h){document.open();document.write(h);document.close();}).catch(function(e){document.getElementById('vd-msg').textContent='Chưa tải được app, kiểm tra mạng rồi thử lại.';});}
 function vdOpen(){var p=document.getElementById('vd-pass').value;if(ok(p)){try{localStorage.setItem('vd44-pass',p.trim().toLowerCase())}catch(e){}loadApp();}else{document.getElementById('vd-msg').textContent='Pass chưa đúng.';}}
 try{var s=localStorage.getItem('vd44-pass');if(s&&ok(s))loadApp();}catch(e){}
 </script></body></html>
