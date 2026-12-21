@@ -17,7 +17,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();def
 document.getElementById('vd-install').onclick=function(){if(deferred)deferred.prompt();};
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 function ok(p){p=(p||'').trim().toLowerCase();for(var i=0;i<K.length;i++){try{if(atob(K[i]).split('').reverse().join('')===p)return true}catch(e){}}return false}
-function loadApp(){document.getElementById('vd-msg').textContent='Đang mở app...';fetch('vo-danh-v46-offline.html').then(function(r){return r.text()}).then(function(h){document.open();document.write(h);document.close();}).catch(function(e){document.getElementById('vd-msg').textContent='Chưa tải được app, kiểm tra mạng rồi thử lại.';});}
+function loadApp(){var g=document.getElementById('vd-gate');if(g)g.remove();var f=document.createElement('iframe');f.src='vo-danh-v46-offline.html';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0';document.body.appendChild(f);}
 function vdOpen(){var p=document.getElementById('vd-pass').value;if(ok(p)){try{localStorage.setItem('vd44-pass',p.trim().toLowerCase())}catch(e){}loadApp();}else{document.getElementById('vd-msg').textContent='Pass chưa đúng.';}}
 try{var s=localStorage.getItem('vd44-pass');if(s&&ok(s))loadApp();}catch(e){}
 </script></body></html>
