@@ -1847,7 +1847,19 @@ b.onclick=async function(){if(moved){moved=false;return}on=!on;
  var side='p';
  d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   if(b.dataset.t){side=b.dataset.t;d.querySelectorAll('.tgt button').forEach(function(x){x.classList.toggle('on',x===b)});return}
-  if(b.id==='cx-bthan'){['p','b'].forEach(function(x){if(BS[x].cur.length>=2){BS[x].h.push(BS[x].cur);BS[x].cur=[]}});brender();return}
+  if(b.id==='cx-bthan'){
+   var miss=BS.p.cur.length<2?'p':(BS.b.cur.length<2?'b':null);
+   if(miss){
+    side=miss;
+    d.querySelectorAll('.tgt button').forEach(function(x){x.classList.toggle('on',x.dataset.t===miss)});
+    var er=document.getElementById('cx-bmanualerr');
+    if(er)er.textContent='Chưa đủ bài: nhập thêm '+(miss==='p'?'PLAYER':'BANKER')+' (2-3 lá) rồi mới bấm Phiên mới nhé';
+    brender();return;
+   }
+   ['p','b'].forEach(function(x){BS[x].h.push(BS[x].cur);BS[x].cur=[]});
+   var er2=document.getElementById('cx-bmanualerr');if(er2)er2.textContent='';
+   brender();return;
+  }
   var k=b.dataset.k;if(!k)return;
   if(k==='⌫'){if(BS[side].cur.length)BS[side].cur.pop()}
   else if(BS[side].cur.length<3)BS[side].cur.push(k);
@@ -2300,8 +2312,9 @@ body.vd62-stage-on #cx-p5 .butil button{padding:5px 4px;font-size:13px}
   var err=document.createElement('div');err.id='cx-bmanualerr';err.setAttribute('role','alert');
   bk.insertBefore(err,bk.firstChild);bk.insertBefore(row,bk.firstChild);
   var inp=document.getElementById('cx-bmanual');
-  function canon(){var pc=BS.p.cur.length?BS.p.cur:(BS.p.h.length?BS.p.h[BS.p.h.length-1]:[]),bc=BS.b.cur.length?BS.b.cur:(BS.b.h.length?BS.b.h[BS.b.h.length-1]:[]);return pc.join('')+(pc.length||bc.length?' / ':'')+bc.join('')}
-  function sync(force){if(force||document.activeElement!==inp)inp.value=canon()}
+  function canon(){var pc=BS.p.cur,bc=BS.b.cur;return pc.join('')+(pc.length||bc.length?' / ':'')+bc.join('')}
+  function pickSide(s){bk.querySelectorAll('.tgt button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-t')===s)})}
+  function sync(force){if(force||document.activeElement!==inp||(!BS.p.cur.length&&!BS.b.cur.length))inp.value=canon()}
   var _br=window.brender;
   window.brender=function(){_br();sync(false)};
   function tokens(str){
@@ -2328,14 +2341,20 @@ body.vd62-stage-on #cx-p5 .butil button{padding:5px 4px;font-size:13px}
     if(groups.length===2)parts=groups;
     else{parts=[raw];single=true}
    }
-   var parsed=parts.map(tokens);
-   if(parsed.some(function(x){return !x||!x.length})){err.textContent='Bài chưa đúng, chỉ gõ A, 2-9, 10, J, Q, K. Ví dụ: A9K / 78';return}
+   var parsed=parts.map(function(x){return x.trim()?tokens(x):[]});
+   if(parsed.some(function(x){return !x})){err.textContent='Bài chưa đúng, chỉ gõ A, 2-9, 10, J, Q, K. Ví dụ: A9K / 78';return}
    if(parsed.some(function(x){return x.length>3})){err.textContent='Mỗi bên tối đa 3 lá nhé';return}
-   if(!single&&parsed.some(function(x){return x.length<2})){err.textContent='Mỗi bên cần 2-3 lá, ví dụ: A9K / 78';return}
    if(single){
     var on=bk.querySelector('.tgt button.on'),side=on?on.getAttribute('data-t'):'p';
     BS[side].cur=parsed[0];
-   }else{BS.p.cur=parsed[0];BS.b.cur=parsed[1]}
+    if(parsed[0].length<2)err.textContent='Đã nhận '+(side==='p'?'PLAYER':'BANKER')+', nhập thêm lá cho đủ 2-3 lá nhé';
+   }else{
+    if(!parsed[0].length&&!parsed[1].length){err.textContent='Gõ bài trước nhé, ví dụ: A9K / 78';return}
+    if(parsed[0].length)BS.p.cur=parsed[0];
+    if(parsed[1].length)BS.b.cur=parsed[1];
+    if(BS.p.cur.length<2){pickSide('p');err.textContent='Đã nhận BANKER, giờ nhập thêm PLAYER (2-3 lá) nhé'}
+    else if(BS.b.cur.length<2){pickSide('b');err.textContent='Đã nhận PLAYER, giờ nhập thêm BANKER (2-3 lá) nhé'}
+   }
    window.brender();sync(true);
   }
   document.getElementById('cx-bmanualgo').onclick=applyManual;
