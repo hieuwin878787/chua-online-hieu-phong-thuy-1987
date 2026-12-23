@@ -1,0 +1,18 @@
+{
+  "name": "Vô Danh V63 - Hiếu Vào Bếp 1987",
+  "short_name": "Vô Danh V63",
+  "start_url": "vo-danh-v63-offline.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#2b0d08",
+  "theme_color": "#7a1010",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ],
+  "id": "/chua-online-hieu-phong-thuy-1987/vo-danh-v63-offline.html",
+  "description": "Vô Danh V63 - Hiếu Vào Bếp 1987",
+  "lang": "vi",
+  "orientation": "any",
+  "categories": ["entertainment"]
+}
