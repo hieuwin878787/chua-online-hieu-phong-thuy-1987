@@ -2406,5 +2406,88 @@ body.vd62-stage-on #cx-p6 .btns button{padding:9px 12px!important;font-size:16px
  document.body.insertBefore(hint,document.body.firstChild);
 })();
 </script>
+
+<style>
+/* Bacarat gon: 1 buoc Player -> 1 buoc Banker -> Chot phien; khong chop tat */
+#cx-p5 .bstatus .half.next{animation:b8blink .55s ease-in-out infinite alternate!important;outline:6px solid #37d67a!important;filter:brightness(1.25)!important}
+#cx-p5 .bstatus .half.next small{font-size:20px!important;color:#fff!important;background:#1fae57;border-radius:999px;padding:3px 8px}
+#cx-p5 .dot,#cx-p5 .bseqdown *,#cx-p5 #cx-bmx *{animation:none!important}
+#cx-bkey .bguide{font-size:20px;font-weight:900;color:#fff3d6;background:#43150c;border:2px solid #ffd54f;border-radius:12px;padding:9px 8px;margin-bottom:8px;line-height:1.25}
+#cx-bkey .bguide b{color:#37d67a}
+#cx-bkey .tgt button{min-height:58px;line-height:1.15}
+#cx-bkey .tgt button small{display:block;font-size:16px;letter-spacing:2px;margin-top:2px}
+#cx-bkey .tgt button:not(.on){opacity:.55;filter:grayscale(.25)}
+#cx-bkey .tgt button.on{outline:5px solid #37d67a!important;opacity:1;filter:none}
+#cx-bkey .keys button{min-height:52px}
+#cx-bkey .bactions{display:grid;grid-template-columns:1fr 1.6fr .8fr;gap:7px;margin-top:8px}
+#cx-bkey .bactions button{min-height:54px;font-size:17px!important;padding:8px 4px!important}
+#cx-bback{background:#37474f!important;color:#fff!important}
+#cx-bnext{background:#2e7d32!important;color:#fff!important;border-color:#a5d6a7!important}
+#cx-bnext.wait{background:#616161!important;color:#eee!important}
+#cx-bmanualtoggle{background:#5d4037!important;color:#ffe9b0!important}
+#cx-bkey .bmanual.bhidden{display:none!important}
+#cx-bthan.wait{opacity:.45;filter:grayscale(.7)}
+#cx-bthan.ready{opacity:1;filter:none;outline:5px solid #37d67a}
+#cx-p5 .butil #cx-bundop,#cx-p5 .butil #cx-bundob{display:none!important}
+body.vd62-stage-on #cx-bkey .bguide{font-size:17px;padding:6px;margin-bottom:5px}
+body.vd62-stage-on #cx-bkey .tgt button{min-height:46px}
+body.vd62-stage-on #cx-bkey .keys button{min-height:42px;padding:7px 2px!important}
+body.vd62-stage-on #cx-bkey .bactions button{min-height:44px;font-size:15px!important}
+body.vd62-stage-on #cx-bthan{padding:10px!important;font-size:20px!important}
+@media (orientation:portrait){#cx-bkey .keys{grid-template-columns:repeat(7,minmax(0,1fr))!important}#cx-bkey .bactions{grid-template-columns:1fr 1.45fr .75fr}}
+</style>
+<script>
+(function(){
+ var bk=document.getElementById('cx-bkey'); if(!bk||document.getElementById('cx-bguide'))return;
+ var guide=document.createElement('div');guide.id='cx-bguide';guide.className='bguide';
+ bk.insertBefore(guide,bk.firstChild);
+ var than=document.getElementById('cx-bthan');
+ var actions=document.createElement('div');actions.className='bactions';
+ actions.innerHTML='<button type="button" id="cx-bback">⌫ Xóa 1 lá</button><button type="button" id="cx-bnext">CHỐT PLAYER →</button><button type="button" id="cx-bmanualtoggle">⌨ Gõ tay</button>';
+ bk.insertBefore(actions,than);
+ var manual=bk.querySelector('.bmanual'); if(manual)manual.classList.add('bhidden');
+ function side(){var on=bk.querySelector('.tgt button.on');return on?on.getAttribute('data-t'):'p'}
+ function setSide(x){bk.querySelectorAll('.tgt button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===x)});paint()}
+ function slots(a){var o=a.slice();while(o.length<3)o.push('＿');return o.join(' ')}
+ function paint(){
+  var p=BS.p.cur,b=BS.b.cur,s=side(),ready=p.length>=2&&b.length>=2;
+  bk.querySelector('[data-t="p"]').innerHTML='1 · PLAYER'+(p.length>=2?' ✓':'')+'<small>'+slots(p)+'</small>';
+  bk.querySelector('[data-t="b"]').innerHTML='2 · BANKER'+(b.length>=2?' ✓':'')+'<small>'+slots(b)+'</small>';
+  if(ready)guide.innerHTML='Đủ bài rồi · bấm <b>CHỐT PHIÊN</b> ở dưới';
+  else if(s==='p')guide.innerHTML='Bước 1: bấm bài <b>PLAYER</b> ('+p.length+'/2–3 lá) rồi bấm <b>CHỐT PLAYER</b>';
+  else guide.innerHTML='Bước 2: bấm bài <b>BANKER</b> ('+b.length+'/2–3 lá) rồi bấm <b>CHỐT PHIÊN</b>';
+  var next=document.getElementById('cx-bnext');
+  if(ready){next.textContent='✓ ĐỦ BÀI';next.classList.remove('wait')}
+  else if(s==='p'){next.textContent=p.length>=2?'CHỐT PLAYER → BANKER':'CHỐT PLAYER (thiếu bài)';next.classList.toggle('wait',p.length<2)}
+  else{next.textContent=b.length>=2?'CHỐT BANKER ✓':'CHỐT BANKER (thiếu bài)';next.classList.toggle('wait',b.length<2)}
+  than.textContent=ready?'🧧 CHỐT PHIÊN ▶':'CHỐT PHIÊN (chưa đủ bài)';
+  than.classList.toggle('ready',ready);than.classList.toggle('wait',!ready);
+  than.setAttribute('aria-disabled',ready?'false':'true');
+  var ps=document.getElementById('cx-bbigps'),bs=document.getElementById('cx-bbigbs');
+  if(ps)ps.textContent=document.getElementById('cx-bbigp').classList.contains('next')?'⭐ VÁN SAU: PLAYER':'P';
+  if(bs)bs.textContent=document.getElementById('cx-bbigb').classList.contains('next')?'⭐ VÁN SAU: BANKER':'B';
+ }
+ var oldRender=window.brender;
+ window.brender=function(){oldRender();paint()};
+ bk.addEventListener('click',function(e){
+  var btn=e.target.closest('button'); if(!btn)return;
+  if(btn.id==='cx-bback'){var s=side();if(BS[s].cur.length)BS[s].cur.pop();window.brender();return}
+  if(btn.id==='cx-bmanualtoggle'){if(manual){manual.classList.toggle('bhidden');if(!manual.classList.contains('bhidden')){var inp=document.getElementById('cx-bmanual');if(inp)inp.focus()}}return}
+  if(btn.id==='cx-bnext'){
+   if(BS.p.cur.length>=2&&BS.b.cur.length>=2){than.click();return}
+   if(side()==='p'&&BS.p.cur.length>=2){setSide('b');return}
+   if(side()==='b'&&BS.b.cur.length>=2&&BS.p.cur.length<2){setSide('p');return}
+   paint();return;
+  }
+  setTimeout(function(){
+   if(btn.dataset&&btn.dataset.k&&btn.dataset.k!=='⌫'){
+    if(side()==='p'&&BS.p.cur.length>=3&&BS.b.cur.length<2)setSide('b');
+    else paint();
+   }else paint();
+  },0);
+ });
+ paint();
+})();
+</script>
 </body>
 </html>
