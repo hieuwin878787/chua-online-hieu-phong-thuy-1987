@@ -1663,7 +1663,7 @@ function resetStage(){var s=$('cx-od');$('cx-b8r').disabled=false;ong('idle');s.
 function applyMode(){
  var h=HOSTS.o;
  Array.prototype.forEach.call($('cx-b8mode').querySelectorAll('button[data-m]'),function(b){b.classList.toggle('on',b.getAttribute('data-m')===stMode)});
- $('cx-b8stage').style.display=stMode==='n'?'none':'';
+ $('cx-b8stage').style.display=stMode==='n'?'none':'';$('cx-p6').classList.toggle('od-no-stage',stMode==='n');
  if(stMode==='v'){h.off=false;HVload('o');if(!h.bad&&h.vs.lac.readyState>=2){h.st.classList.add('hv-on');hvshow(h,'lac',false)}}
  else{h.off=true;h.st.classList.remove('hv-on');for(var k in h.vs)h.vs[k].pause()}
  HVsync();
@@ -2294,6 +2294,20 @@ body.vd62-stage-on #cx-p5 #cx-bkey button{padding:10px 2px!important}
 body.vd62-stage-on #cx-p5 #cx-bthan{padding:14px!important;font-size:22px!important}
 body.vd62-stage-on #cx-p5 .butil{grid-column:2;margin-top:2px}
 body.vd62-stage-on #cx-p5 .butil button{padding:5px 4px;font-size:13px}
+/* Sua Ong Do theo anh test that: bo cot trong, linh vat khong chong chu */
+body.vd62-stage-on #cx-p6:not(.hide){grid-template-columns:300px minmax(0,1.45fr) minmax(0,.9fr)!important;column-gap:10px!important}
+body.vd62-stage-on #cx-p6.od-no-stage:not(.hide){grid-template-columns:0 minmax(0,1.65fr) minmax(0,.95fr)!important;column-gap:10px!important}
+body.vd62-stage-on #cx-p6 #cx-b8mode{flex-wrap:wrap!important;gap:5px!important}
+body.vd62-stage-on #cx-p6 #cx-b8mode button{font-size:14px!important;padding:6px 9px!important}
+body.vd62-stage-on #cx-p6 label{font-size:16px!important;line-height:1.3!important}
+body.vd62-stage-on #cx-p6 .bcb{grid-template-rows:118px 118px!important;gap:8px!important}
+body.vd62-stage-on #cx-p6 .bcb button{height:118px!important;aspect-ratio:auto!important;overflow:hidden!important;padding:4px!important}
+body.vd62-stage-on #cx-p6 .bcb button img.odtile{height:108px!important;max-height:108px!important;width:auto!important;max-width:100%!important;object-fit:contain!important}
+body.vd62-stage-on #cx-p6 #cx-bm button .odnm,body.vd62-stage-on #cx-p6 #cx-bm button .odnm2{display:none!important}
+body.vd62-stage-on #cx-p6 #cx-b8cur{min-height:42px!important;max-height:76px!important;font-size:16px!important}
+body.vd62-stage-on #cx-p6 #cx-b8sug{max-height:150px!important}
+body.vd62-stage-on #cx-p6 #cx-odmx{max-height:238px!important;overflow:hidden!important}
+body.vd62-stage-on #cx-p6 .btns button{padding:9px 12px!important;font-size:16px!important}
 </style>
 <script>
 (function(){
