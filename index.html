@@ -1139,6 +1139,10 @@ body.vd-locked #cx-app{display:none!important}
 <span style="background:linear-gradient(90deg,#ff5f9e,#ff8a5c);color:#fff;border-radius:12px;padding:8px 2px"><b>🎲<br><small>Bàn Cược</small></b></span>
 <span style="background:#fff;border-radius:12px;padding:8px 2px">📋<br><small>Danh Sách</small></span>
 <span style="background:#fff;border-radius:12px;padding:8px 2px">ℹ️<br><small>Chi Tiết</small></span></div>
+<div style="background:#fff;border-radius:14px;padding:8px;margin:8px 0;text-align:center">
+<div id="cx-xkchips" style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"></div>
+<label style="font-weight:700">Số tiền mỗi ván <input id="cx-xkmoney" type="number" min="0" step="1" value="1" style="width:110px;padding:6px;border-radius:10px;border:2px solid #ffb3cd;text-align:center;font-weight:800"></label>
+</div>
 <div id="cx-xkpred"></div>
 <label style="font-weight:700">Nhập ván vừa ra (3 viên)</label>
 <div id="cx-xkpad" style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0"></div>
@@ -1604,6 +1608,11 @@ $('cx-xkadd').onclick=function(){if(!(xsel[0]&&xsel[1]&&xsel[2])){alert('Anh ch�
 $('cx-xkrand').onclick=function(){XR.push([0,0,0].map(function(){return 1+Math.floor(Math.random()*6)}));xkView=-1;xsave();xkRender()};
 $('cx-xkundo').onclick=function(){XR.pop();xsave();xkRender()};
 $('cx-xkclear').onclick=function(){if(!XR.length||!confirm('Xóa hết lịch sử Xí Ngầu Kute?'))return;XR=[];xsave();xkRender()};
+(function(){var chips=[1,2,5,10,20,50,100],inp=$('cx-xkmoney');
+ try{inp.value=localStorage.getItem('cx-xkmoney')||1}catch(e){}
+ $('cx-xkchips').innerHTML=chips.map(function(c){return '<button data-c="'+c+'" style="width:44px;height:44px;border-radius:50%;border:3px dashed #fff;background:linear-gradient(145deg,#ffd93d,#ff9f43);color:#7a3b00;font-weight:900;box-shadow:0 2px 5px #0003">'+c+'</button>'}).join('');
+ $('cx-xkchips').onclick=function(e){var b=e.target.closest('button');if(!b)return;inp.value=b.getAttribute('data-c');inp.dispatchEvent(new Event('change'))};
+ inp.onchange=function(){try{localStorage.setItem('cx-xkmoney',inp.value)}catch(e){}}})();
 xkRender();
 
 /* ===== Video (clip nhẹ, tải từ GitHub qua jsDelivr) ===== */
