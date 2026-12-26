@@ -10,7 +10,9 @@
 <meta name="application-name" content="Vô Danh VIP">
 <meta name="theme-color" content="#7a1010">
 <title>Vô Danh VIP V74 FULL 16:9 Offline — Hiếu Vào Bếp 1987</title>
-<style>html,body{margin:0;padding:8px;background:#2a0505;-webkit-tap-highlight-color:transparent;touch-action:manipulation}input,button{font-size:16px}img{max-width:100%}
+ <link rel="manifest
+ href="manifest.webmanifest"
+> <style>html,body{margin:0;padding:8px;background:#2a0505;-webkit-tap-highlight-color:transparent;touch-action:manipulation}input,button{font-size:16px}img{max-width:100%}
 #cx-app .bduo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 #cx-app .bduo .bside{min-width:0;overflow:hidden}
 #cx-app .bduo .bc{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -2990,5 +2992,5 @@ document.addEventListener('click',function(e){
 });
 })();
 </script>
-</body>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}let __vipInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();__vipInstall=e;const b=document.createElement('button');b.textContent='CÀI ĐẶT APP Vô Danh VIP';b.style.cssText='position:fixed;right:12px;bottom:12px;z-index:100000;padding:12px 16px;border:0;border-radius:999px;background:#d4a017;color:#43150c;font-weight:800';b.onclick=async()=>{b.remove();if(__vipInstall){__vipInstall.prompt();await __vipInstall.userChoice;__vipInstall=null}};document.body.appendChild(b)});</script> </body>
 </html>
