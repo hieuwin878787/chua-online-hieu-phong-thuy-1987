@@ -1435,7 +1435,7 @@ function ong(st){var o=$('cx-oong');o.classList.remove('idle','shake','win','los
  st.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect();mv((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)});
  st.addEventListener('pointerleave',function(){mv(0,0)});
 })();
-$('cx-t2').onclick=function(){tab(2)};
+$('cx-t3').onclick=function(){tab(3)};$('cx-t4').onclick=function(){tab(4)};$('cx-t5').onclick=function(){tab(5)};$('cx-t2').onclick=function(){tab(2)};
 $('cx-t6').onclick=function(){tab(6)};
 $('cx-t7').onclick=function(){tab(7)};$('cx-t8').onclick=function(){tab(8);xkRender()};
 /* ===== Chun Lắc ===== */
@@ -1670,7 +1670,7 @@ function HVstate(k,s){
  if(s==='shake')hvshow(h,'lac',true);else if(s==='win')hvshow(h,'thang',true);else if(s==='lose')hvshow(h,'thua',true);
  else if(h.cur!=='lac'&&h.vs.lac.readyState>=2)hvshow(h,'lac',false);
 }
-HVinit('o');HVinit('n');
+try{HVinit('o');HVinit('n')}catch(e){}
 var _ong=ong;ong=function(st){_ong(st);HVstate('o',st)};
 function HVload(k){var h=HOSTS[k];for(var key in h.vs){var v=h.vs[key];if(!v.getAttribute('src')){v.src=h.srcs[key];v.load()}else if(v.readyState===0){try{v.load()}catch(e){}}}}
 var _nst=nst;nst=function(st){_nst(st);HVstate('n',st)};
@@ -1688,7 +1688,7 @@ function HDup(){
  
 }
 var _hdt=0;function HDdone(){clearTimeout(_hdt);_hdt=setTimeout(function(){try{nrender()}catch(e){}},120)}
-npanel();nrender();nsay(NL.intro,false);
+try{npanel();nrender();nsay(NL.intro,false)}catch(e){}
 
 $('cx-t5').onclick=function(){tab(5)};
 $('cx-t4').onclick=function(){tab(4)};
@@ -3135,4 +3135,4 @@ html,body{height:auto!important;overflow-x:hidden!important;overflow-y:auto!impo
 }
 </style>
 </body>
-<script>(function(){if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(r){r.update()}).catch(function(){})})}var deferred=null;function showBtn(){if(document.getElementById('vip-install')||matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;var b=document.createElement('button');b.id='vip-install';b.type='button';b.textContent='CÀI ĐẶT APP Vô Danh VIP';b.style.cssText='position:fixed;right:12px;bottom:12px;z-index:100001;padding:14px 18px;border:2px solid #43150c;border-radius:999px;background:#d4a017;color:#43150c;font-weight:900;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,.45)';b.onclick=async function(){if(deferred){deferred.prompt();var c=await deferred.userChoice;deferred=null;if(c&&c.outcome==='accepted')b.remove()}else{alert('Cài Vô Danh VIP: bấm menu Chrome góc phải trên, chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính. Nếu báo đã cài hoặc không thể cài, gỡ bản Vô Danh cũ/lối tắt cũ, đóng Chrome, mở lại đúng link này rồi cài lại.')}};document.body.appendChild(b)}addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;showBtn()});addEventListener('appinstalled',function(){var b=document.getElementById('vip-install');if(b)b.remove()});if(document.readyState==='loading')addEventListener('DOMContentLoaded',showBtn);else showBtn()})();</script> </html>
+<style>#cx-app .card.hide{display:none!important}.tabs button{pointer-events:auto!important}</style><script>(function(){function show(n){for(var i=1;i<=8;i++){var p=document.getElementById('cx-p'+i),t=document.getElementById('cx-t'+i);if(p)p.classList.toggle('hide',i!==n);if(t)t.classList.toggle('on',i===n)}}for(var n=1;n<=8;n++){(function(n){var t=document.getElementById('cx-t'+n);if(!t)return;if(!t.onclick)t.onclick=function(){show(n)};t.addEventListener('click',function(){setTimeout(function(){show(n)},0)})})(n)}var d=document.getElementById('cx-dice');if(d&&!d.children.length){d.innerHTML=[[4,'Cua'],[5,'Cá'],[1,'Bầu'],[0,'Nai'],[2,'Gà'],[3,'Tôm']].map(function(a){return '<button type="button" data-v="'+a[0]+'">'+a[1]+'</button>'}).join('')}var z=document.getElementById('cx-zod');if(z&&!z.children.length){z.innerHTML=['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'].map(function(s,i){return '<button type="button" data-i="'+i+'">'+s+'</button>'}).join('')}})();</script><script>(function(){if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(r){r.update()}).catch(function(){})})}var deferred=null;function showBtn(){if(document.getElementById('vip-install')||matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;var b=document.createElement('button');b.id='vip-install';b.type='button';b.textContent='CÀI ĐẶT APP Vô Danh VIP';b.style.cssText='position:fixed;right:12px;bottom:12px;z-index:100001;padding:14px 18px;border:2px solid #43150c;border-radius:999px;background:#d4a017;color:#43150c;font-weight:900;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,.45)';b.onclick=async function(){if(deferred){deferred.prompt();var c=await deferred.userChoice;deferred=null;if(c&&c.outcome==='accepted')b.remove()}else{alert('Cài Vô Danh VIP: bấm menu Chrome góc phải trên, chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính. Nếu báo đã cài hoặc không thể cài, gỡ bản Vô Danh cũ/lối tắt cũ, đóng Chrome, mở lại đúng link này rồi cài lại.')}};document.body.appendChild(b)}addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;showBtn()});addEventListener('appinstalled',function(){var b=document.getElementById('vip-install');if(b)b.remove()});if(document.readyState==='loading')addEventListener('DOMContentLoaded',showBtn);else showBtn()})();</script> </html>
