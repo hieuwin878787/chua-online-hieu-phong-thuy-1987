@@ -1,0 +1,20 @@
+name: restore-v75
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git checkout be1ad2d13650b9f3de2fa1b198ee77da14d65a58 -- index.html sw.js manifest.webmanifest
+          sed -i "s/vo-danh-vip-v75/vo-danh-vip-v75-restore20261226/g" sw.js
+          git rm -f .github/workflows/restore-v75.yml
+          git config user.name "restore-v75"
+          git config user.email "restore-v75@users.noreply.github.com"
+          git add index.html sw.js manifest.webmanifest
+          git commit -m "Khoi phuc Vo Danh VIP V75 be1ad2d"
+          git push
