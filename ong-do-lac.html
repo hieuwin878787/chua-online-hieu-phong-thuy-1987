@@ -1135,10 +1135,10 @@ body.vd-locked #cx-app{display:none!important}
 </svg></div><video class="hv" data-k="lac" src="https://cdn.jsdelivr.net/gh/hieuwin878787/chua-online-hieu-phong-thuy-1987@main/hz-ba-lac.mp4" muted playsinline preload="auto" aria-hidden="true"></video><video class="hv" data-k="thang" src="https://cdn.jsdelivr.net/gh/hieuwin878787/chua-online-hieu-phong-thuy-1987@main/hz-ba-thang.mp4" muted playsinline preload="auto" aria-hidden="true"></video><video class="hv" data-k="thua" src="https://cdn.jsdelivr.net/gh/hieuwin878787/chua-online-hieu-phong-thuy-1987@main/hz-ba-thua.mp4" muted playsinline preload="auto" aria-hidden="true"></video><div class="hdice" id="cx-nhd"></div></div><div class="obub" id="cx-nbub"></div><div class="obanner hide" id="cx-nban" aria-live="polite"></div><div class="gk"><button id="cx-nrand">🎲 Bà Đồ lắc</button><button id="cx-nvoice">🔊 Tiếng nói: BẬT</button></div><label>Lịch sử</label><div class="nhis" id="cx-nhis"></div><label>Phân bố 10 ván gần nhất (viền vàng là 3 con Bà Đồ đang đoán)</label><div class="ndist" id="cx-ndist"></div><label>Thống kê 10 ván gần nhất</label><div class="nstat" id="cx-nstat"></div><div class="res tbl" id="cx-nwl"></div><div class="npanel" id="cx-npanel"><div class="ntool"><button id="cx-nh" aria-label="Xóa hết">🗑</button><button id="cx-nclr" aria-label="Chọn lại">«</button><button id="cx-nu" aria-label="🗑 Xóa ván cũ">↶</button></div><div class="npad" id="cx-npad"></div><small class="nhint">Mỗi hàng là 1 viên xí ngầu, không chọn sẵn con nào. Chọn đủ 3 hàng rồi bấm +1 để ghi ván, ✓ để ghi và đóng bàn nhập. Nhập sai thì bấm ↶ rồi nhập lại.</small></div><div class="nbar"><div class="nlast" id="cx-nlast"></div><button class="nfab" id="cx-nfab"></button></div><label>Quy luật Bà Đồ</label><div class="res tbl">Bầu 1 · Gà 2 · Tôm 3 · Cua 4 · Cá 5 · Nai 6<br>Bấm nút tròn ⌨ để mở bàn nhập, chọn 3 con rồi bấm +1 để ghi ván (↶ xóa ván cuối để nhập lại). Bấm 🎲 để Bà Đồ lắc ngẫu nhiên.<br>Bà Đồ chỉ đếm <b>10 ván gần nhất</b> (bấm +1 ghi ván mới là đếm lại 10 ván gần nhất, ván cũ hơn bị loại ra), chọn <b>3 con ra nhiều nhất</b> đưa lên làm dự đoán ván sau. Con trùng 2–3 viên trong một ván tính đủ số lần; bằng nhau thì ưu tiên con ra gần nhất.<br>Ván sau có ít nhất 1 trong 3 con đó → <b class="cT">WIN</b>, không có con nào → <b class="cB">CLOSE</b>.<br><small>Phép tính vui để giải trí. Mỗi ván xóc vẫn hoàn toàn ngẫu nhiên.</small></div></div><div class="sig"><i>Vô Danh</i><br><small>Hiếu Vào Bếp 1987 · Mật danh blogger</small></div><div id="cx-p8" class="card hide" style="background:linear-gradient(180deg,#fff5f8,#fffaf0);color:#5b2436">
 <div class="panel-head"><span>🎲</span><div><b>Xí Ngầu Kute</b><small>Dự đoán Sic Bo: 1 Bầu · 2 Gà · 3 Tôm · 4 Cua · 5 Cá · 6 Nai</small></div></div>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0;text-align:center">
-<span style="background:#fff;border-radius:12px;padding:8px 2px">🕐<br><small>Lịch Sử</small></span>
-<span style="background:linear-gradient(90deg,#ff5f9e,#ff8a5c);color:#fff;border-radius:12px;padding:8px 2px"><b>🎲<br><small>Bàn Cược</small></b></span>
-<span style="background:#fff;border-radius:12px;padding:8px 2px">📋<br><small>Danh Sách</small></span>
-<span style="background:#fff;border-radius:12px;padding:8px 2px">ℹ️<br><small>Chi Tiết</small></span></div>
+<button class="cx-xktab" data-m="0" style="background:#fff;border:0;border-radius:12px;padding:8px 2px">🕐<br><small>Lịch Sử</small></button>
+<button class="cx-xktab" data-m="1" style="background:linear-gradient(90deg,#ff5f9e,#ff8a5c);color:#fff;border:0;border-radius:12px;padding:8px 2px"><b>🎲<br><small>Bàn Cược</small></b></button>
+<button class="cx-xktab" data-m="2" style="background:#fff;border:0;border-radius:12px;padding:8px 2px">📋<br><small>Danh Sách</small></button>
+<button class="cx-xktab" data-m="3" style="background:#fff;border:0;border-radius:12px;padding:8px 2px">ℹ️<br><small>Chi Tiết</small></button></div>
 <div style="background:#fff;border-radius:14px;padding:8px;margin:8px 0;text-align:center">
 <div id="cx-xkchips" style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"></div>
 <label style="font-weight:700">Số tiền mỗi ván <input id="cx-xkmoney" type="number" min="0" step="1" value="1" style="width:110px;padding:6px;border-radius:10px;border:2px solid #ffb3cd;text-align:center;font-weight:800"></label>
@@ -1153,7 +1153,7 @@ body.vd-locked #cx-app{display:none!important}
 <small>Thống kê theo Sic Bo Dashboard: trúng, vắng, lệch và số dư đánh đều. Chỉ là thống kê lịch sử để giải trí, không đoán chắc ván sau.</small>
 </div><script>
 (function(){
-var xs=[];
+var xs=[],xkMode=1;
 function $(i){return document.getElementById(i)}
 function khWrap(el){
  if(!el||(el.parentNode&&el.parentNode.className==='khp'))return;
@@ -1581,7 +1581,9 @@ function xkDice(f){var cols=['','#ff8fc7','#ffd93d','#ff6b6b','#22c3d6','#ff9f43
  for(var i=0;i<9;i++)h+='<i style="width:8px;height:8px;border-radius:50%;margin:auto;background:'+(pips[f].indexOf(i)>=0?'#fff':'transparent')+'"></i>';
  return h+'</span>'}
 function xkRender(){xkPad();var pred=$('cx-xkpred'),stat=$('cx-xkstat'),his=$('cx-xkhis');
- if(!XR.length){pred.innerHTML='<div style="background:#ffe3ef;border-radius:16px;padding:12px;text-align:center"><b>🎀 Chưa có ván nào</b><br><small>Nhập vài ván, Xí Ngầu Kute sẽ xếp hạng Tài/Xỉu, 3 con nổi bật và các cửa lệch nhất.</small></div>';stat.innerHTML='';his.innerHTML='';return}
+ if(!XR.length){pred.innerHTML='<div style="background:#ffe3ef;border-radius:16px;padding:12px;text-align:center"><b>🎀 Chưa có ván nào</b><br><small>Nhập vài ván, Xí Ngầu Kute sẽ xếp hạng Tài/Xỉu, 3 con nổi bật và các cửa lệch nhất.</small></div>';stat.innerHTML='';his.innerHTML='<div style="background:#fff;border-radius:12px;padding:12px;text-align:center">Chưa có ván nào trong Lịch Sử</div>';
+ document.querySelectorAll('.cx-xktab').forEach(function(b){var on=+b.getAttribute('data-m')===xkMode;b.style.background=on?'linear-gradient(90deg,#ff5f9e,#ff8a5c)':'#fff';b.style.color=on?'#fff':'#5b2436'});
+ pred.style.display=xkMode===0?'none':'';his.style.display=xkMode===0?'':'none';return}
  if(xkView<0||xkView>=XR.length)xkView=XR.length-1;var src=XR.slice(0,xkView+1);$('cx-xkpos').textContent='Ván '+(xkView+1)+'/'+XR.length;
  var rows=nsicRows(src),tx=rows.filter(function(r){return r.name.indexOf('Tài')===0||r.name.indexOf('Xỉu')===0}).sort(function(a,b){return b.dev-a.dev})[0],
  cons=rows.filter(function(r){return r.name.indexOf('Một con')===0}).slice(0,3),top=rows.slice(0,5);
@@ -1598,9 +1600,18 @@ function xkRender(){xkPad();var pred=$('cx-xkpred'),stat=$('cx-xkstat'),his=$('c
  +sec('🔢 Tổng Điểm',7,[4,5,6,7,8,9,10,11,12,13,14,15,16,17].map(function(t){return cell('Tổng '+t,''+t,ls===t)}).join(''))
  +sec('🎲 Một Con',3,NM.map(function(m){return cell('Một con '+m.n+' ('+m.f+')',m.f+' '+m.n,cnt[m.f]>0)}).join(''));
  var heat='<h4 style="margin:12px 0 6px">🔥 Biểu đồ nhiệt tổng điểm</h4><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">'+[4,5,6,7,8,9,10,11,12,13,14,15,16,17].map(function(t){var c=src.filter(function(x){return x[0]+x[1]+x[2]===t}).length,pc=Math.round(c/src.length*100);return '<div style="background:rgba(255,95,60,'+(0.12+Math.min(pc,40)/50)+');border-radius:8px;padding:5px 0;text-align:center"><b>'+t+'</b><br><small>'+c+' lần</small></div>'}).join('')+'</div>';
- stat.innerHTML=tbl+heat+'<h4>⭐ 5 cửa lệch nhất sau '+src.length+' ván</h4>'+top.map(function(r){return '<div style="display:flex;justify-content:space-between;background:#fff;border-radius:10px;padding:6px 10px;margin:4px 0"><span>'+r.name+'</span><b>lệch '+(r.dev>=0?'+':'')+r.dev.toFixed(2)+' · vắng '+r.abs+' · dư '+(r.bal>=0?'+':'')+r.bal+'</b></div>'}).join('')+nsic(src);
+ stat.innerHTML='<div id="cx-xkboard">'+tbl+'</div><div id="cx-xkheat">'+heat+'</div><div id="cx-xktop"><h4>⭐ 5 cửa lệch nhất sau '+src.length+' ván</h4>'+top.map(function(r){return '<div style="display:flex;justify-content:space-between;background:#fff;border-radius:10px;padding:6px 10px;margin:4px 0"><span>'+r.name+'</span><b>lệch '+(r.dev>=0?'+':'')+r.dev.toFixed(2)+' · vắng '+r.abs+' · dư '+(r.bal>=0?'+':'')+r.bal+'</b></div>'}).join('')+'</div><div id="cx-xklist">'+nsic(src)+'</div>';
  his.innerHTML=XR.map(function(x,k){var s=x[0]+x[1]+x[2];return '<div style="display:flex;justify-content:space-between;padding:4px 8px;background:#fff;border-radius:8px;margin:3px 0"><span>Ván '+(k+1)+'</span><span>'+x.map(function(f){return '<img src="'+NF[f].i+'" alt="'+NF[f].n+'" style="width:34px;height:34px;object-fit:cover;border-radius:8px;vertical-align:middle">'}).join(' ')+'</span><b>tổng '+s+'</b></div>'}).join('');
+ document.querySelectorAll('.cx-xktab').forEach(function(b){var on=+b.getAttribute('data-m')===xkMode;b.style.background=on?'linear-gradient(90deg,#ff5f9e,#ff8a5c)':'#fff';b.style.color=on?'#fff':'#5b2436'});
+ pred.style.display=(xkMode===1||xkMode===3)?'':'none';
+ var bd=$('cx-xkboard'),ht=$('cx-xkheat'),tp=$('cx-xktop'),ls2=$('cx-xklist');
+ if(bd)bd.style.display=xkMode===1?'':'none';
+ if(ht)ht.style.display=(xkMode===1||xkMode===3)?'':'none';
+ if(tp)tp.style.display=xkMode===3?'':'none';
+ if(ls2)ls2.style.display=xkMode===2?'':'none';
+ his.style.display=xkMode===0?'':'none';
  his.scrollTop=his.scrollHeight}
+document.querySelectorAll('.cx-xktab').forEach(function(b){b.onclick=function(){xkMode=+b.getAttribute('data-m');xkRender()}});
 $('cx-xkpad').onclick=function(e){var b=e.target.closest('button');if(!b)return;xsel[+b.getAttribute('data-r')]=+b.getAttribute('data-f');xkPad()};
 $('cx-xkprev').onclick=function(){if(xkView>0)xkView--;xkRender()};
 $('cx-xknext').onclick=function(){if(xkView<XR.length-1)xkView++;xkRender()};
