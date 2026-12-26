@@ -1,6 +1,6 @@
 {
-  "name": "Vô Danh V61 - Hiếu Vào Bếp 1987",
-  "short_name": "Vô Danh V61",
+  "name": "Vô Danh VIP - Hiếu Vào Bếp 1987",
+  "short_name": "Vô Danh VIP",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
@@ -21,9 +21,9 @@
     }
   ],
   "id": "/chua-online-hieu-phong-thuy-1987/",
-  "description": "Vô Danh V61 - Hiếu Vào Bếp 1987",
+  "description": "Vô Danh VIP - Hiếu Vào Bếp 1987",
   "lang": "vi",
-  "orientation": "portrait",
+  "orientation": "landscape",
   "categories": [
     "entertainment"
   ]
