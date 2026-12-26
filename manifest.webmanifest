@@ -6,10 +6,10 @@
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
-  "orientation": "landscape",
+  "orientation": "any",
   "background_color": "#2b0d08",
   "theme_color": "#7a1010",
-  "description": "Vô Danh VIP V74 - Hiếu Vào Bếp 1987",
+  "description": "Vô Danh VIP V75 - Hiếu Vào Bếp 1987",
   "lang": "vi",
   "prefer_related_applications": false,
   "icons": [
