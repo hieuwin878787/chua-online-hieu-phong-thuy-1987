@@ -2350,31 +2350,33 @@ body.vd62-stage-on #cx-bkey .bact{padding-bottom:7px}
  repeating-linear-gradient(115deg,transparent 0 46px,rgba(212,175,55,.07) 47px,transparent 49px 110px,rgba(212,175,55,.05) 111px,transparent 113px),
  repeating-linear-gradient(28deg,transparent 0 70px,rgba(255,215,106,.05) 71px,transparent 73px 150px),
  radial-gradient(120% 60% at 50% 0%,#241a10 0%,#0b0705 55%,#050302 100%)!important;
- border:1px solid #6b5226!important;border-radius:18px;padding:14px 12px 16px!important;box-sizing:border-box}
+ border:1px solid #6b5226!important;border-radius:18px;padding:10px 8px 12px!important;box-sizing:border-box;max-width:100%;overflow-x:clip}
+#cx-p6,#cx-p6 *{box-sizing:border-box}
+#cx-p6 img{max-width:100%}
 body.vd62-stage-on #cx-p6{display:block!important;overflow-y:auto!important;max-height:100%}
 body.vd62-stage-on #cx-p6>*{grid-column:auto!important;grid-row:auto!important}
-#cx-p6 .od-sample-head{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;margin:2px 0 12px}
-#cx-p6 .od-cloud{width:clamp(34px,10vw,58px);height:auto;flex:none;filter:drop-shadow(0 2px 4px #000)}
-#cx-p6 .od-sample-head h3{margin:0;color:#ffd76a;font-size:clamp(19px,5.8vw,32px);font-weight:900;letter-spacing:.5px;
- text-shadow:0 2px 0 #7a4a0e,0 4px 14px rgba(0,0,0,.8);white-space:nowrap}
+#cx-p6 .od-sample-head{display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;margin:0 0 8px;max-width:100%}
+#cx-p6 .od-cloud{width:clamp(20px,6vw,36px);height:auto;flex:none;filter:drop-shadow(0 2px 4px #000)}
+#cx-p6 .od-sample-head h3{margin:0;color:#ffd76a;font-size:clamp(14px,4.15vw,24px);font-weight:900;letter-spacing:0;line-height:1.2;
+ text-shadow:0 2px 0 #7a4a0e,0 4px 14px rgba(0,0,0,.8);white-space:normal;overflow-wrap:break-word;min-width:0}
 #cx-p6 .odc-blue{--odc:#2f9bff;--odcd:#0b2f6e}
 #cx-p6 .odc-red{--odc:#ff3b30;--odcd:#6e0b08}
 #cx-p6 .odc-green{--odc:#2fe05e;--odcd:#064e24}
 #cx-p6 .odv{display:inline-flex;align-items:center;justify-content:center;position:relative}
 #cx-p6 .odv .odtile{display:block;filter:saturate(1.1) contrast(1.03) drop-shadow(0 0 9px var(--odc)) drop-shadow(0 5px 6px rgba(0,0,0,.65))}
 /* luoi 6 o: khong hop mau day, linh vat pha le noi tren da den nhu mau */
-#cx-p6 #cx-bm{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin:0!important}
-#cx-p6 #cx-bm button.odbtn,#cx-p6 .odpair .pcard{position:relative;overflow:hidden;aspect-ratio:.78/1;height:auto!important;min-height:0!important;
+#cx-p6 #cx-bm{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:0!important;max-width:100%}
+#cx-p6 #cx-bm button.odbtn,#cx-p6 .odpair .pcard{position:relative;overflow:hidden;width:100%;max-width:100%;min-width:0;height:auto!important;min-height:0!important;
  background:radial-gradient(90% 70% at 50% 42%,rgba(255,255,255,.07),rgba(0,0,0,.25) 75%)!important;
- border:1px solid rgba(212,175,55,.35)!important;border-radius:20px!important;
+ border:1px solid rgba(212,175,55,.35)!important;border-radius:16px!important;
  box-shadow:inset 0 1px 0 rgba(255,215,106,.25),inset 0 -16px 24px rgba(0,0,0,.55),0 8px 16px rgba(0,0,0,.5)!important;
- display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 3px 10px!important}
+ display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px 7px!important}
 #cx-p6 #cx-bm button.odbtn{cursor:pointer}
 #cx-p6 #cx-bm button.odbtn:active{transform:translateY(3px)}
-#cx-p6 #cx-bm button.odbtn .odtile,#cx-p6 .odpair .pcard .odtile{width:min(27vw,122px);height:min(27vw,122px);object-fit:contain;position:relative;z-index:1}
+#cx-p6 #cx-bm button.odbtn .odtile,#cx-p6 .odpair .pcard .odtile{width:min(21.5vw,90px);height:min(21.5vw,90px);max-width:100%;object-fit:contain;position:relative;z-index:1}
 /* the ten den vien vang nhu mau da den */
 #cx-p6 #cx-bm button.odbtn b,#cx-p6 .odpair .pcard b{position:relative;z-index:2;color:#ffd76a;background:linear-gradient(180deg,#171006,#070402);
- border:1.5px solid #d4af37;border-radius:7px;padding:1px 16px 2px;font-size:clamp(16px,4.8vw,23px);font-weight:800;line-height:1.25;
+ border:1.5px solid #d4af37;border-radius:7px;padding:1px 9px 2px;font-size:clamp(13px,3.9vw,18px);font-weight:800;line-height:1.25;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
  box-shadow:0 0 0 2px #050302,0 0 10px rgba(212,175,55,.35),inset 0 1px 0 rgba(255,215,106,.5);text-shadow:0 1px 3px #000}
 /* KIM TUYEN: hat nho chi trong o (overflow:hidden o tren), nhe, lech pha */
 #cx-p6 #cx-bm button.odbtn::after,#cx-p6 .odpair .pcard::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
@@ -2400,18 +2402,22 @@ body.vd62-stage-on #cx-p6>*{grid-column:auto!important;grid-row:auto!important}
 @keyframes odGlitter{0%,100%{opacity:.10;transform:translateY(1px) scale(1)}35%{opacity:.55}55%{opacity:.18;transform:translateY(-2px) scale(1.03)}75%{opacity:.45}}
 @keyframes odSoftGlow{from{box-shadow:inset 0 0 6px rgba(0,0,0,.4),0 6px 14px rgba(0,0,0,.5)}to{box-shadow:inset 0 0 18px var(--odc,#37d67a),0 0 16px 2px var(--odc,#37d67a)}}
 /* cau van sau */
-#cx-p6 #cx-b8sug{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;margin:16px 0 0!important;text-align:center}
-#cx-p6 #cx-b8sug h4{margin:0 0 10px;color:#ffd76a;font-size:clamp(18px,5.6vw,30px);font-weight:900;letter-spacing:.4px;
- text-shadow:0 2px 0 #7a4a0e,0 4px 12px rgba(0,0,0,.8);white-space:nowrap}
-#cx-p6 .odpair{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;max-width:none!important;margin:0!important}
+#cx-p6 #cx-b8sug{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;margin:12px 0 0!important;text-align:center;max-width:100%}
+#cx-p6 #cx-b8sug h4{margin:0 0 8px;color:#ffd76a;font-size:clamp(15px,4.4vw,24px);font-weight:900;letter-spacing:0;line-height:1.25;
+ text-shadow:0 2px 0 #7a4a0e,0 4px 12px rgba(0,0,0,.8);white-space:normal;overflow-wrap:break-word}
+#cx-p6 .odpair{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;max-width:100%!important;margin:0!important}
 #cx-p6 .odpair .pcard.wait{opacity:.75}
-#cx-p6 .odwait-q{font-size:clamp(44px,13vw,72px);font-weight:900;color:#c9a24d;line-height:1.15;text-shadow:0 3px 8px #000;position:relative;z-index:1}
-#cx-p6 #cx-b8sug>small{display:block;margin-top:10px;color:#e8cf96;font-size:13px;line-height:1.5}
-#cx-p6 .od-rows-note{text-align:center;color:#ffd76a;font-weight:800;font-size:clamp(12px,3.8vw,17px);margin:14px 0 4px;text-shadow:0 2px 6px #000;white-space:nowrap}
-#cx-p6 .od-pick-label{display:block;margin:14px 0 6px;color:#e8cf96;font-size:13px;text-align:center}
+#cx-p6 .odwait-q{font-size:clamp(34px,10vw,54px);font-weight:900;color:#c9a24d;line-height:1.15;text-shadow:0 3px 8px #000;position:relative;z-index:1;min-height:min(21.5vw,90px);display:flex;align-items:center}
+#cx-p6 #cx-b8sug>small{display:block;margin-top:8px;color:#e8cf96;font-size:12.5px;line-height:1.45;overflow-wrap:break-word;max-width:100%}
+#cx-p6 .od-rows-note{text-align:center;color:#ffd76a;font-weight:800;font-size:clamp(11px,3.3vw,15px);margin:10px 0 2px;text-shadow:0 2px 6px #000;white-space:normal;overflow-wrap:break-word;line-height:1.4}
+#cx-p6 .od-pick-label{display:block;margin:10px 0 5px;color:#e8cf96;font-size:12.5px;text-align:center;line-height:1.45;overflow-wrap:break-word}
+#cx-p6 .btns{display:flex!important;flex-wrap:wrap!important;gap:7px!important;max-width:100%}
+#cx-p6 .btns button{flex:1 1 42%;min-width:0;max-width:100%;white-space:normal;overflow-wrap:break-word}
+#cx-p6 .res,#cx-p6 .obanner,#cx-p6 .b8inf,#cx-p6 .odpin{max-width:100%;overflow-wrap:break-word}
+#cx-p6 .b8tb{display:block;overflow-x:auto;max-width:100%}
 #cx-p6 #cx-b8cur{margin-top:6px}
 #cx-p6 .cur3 .curdie{border:1px solid rgba(212,175,55,.5);border-radius:16px;padding:6px;background:rgba(0,0,0,.35)}
-#cx-p6 .cur3 .odtile{width:64px;height:64px;object-fit:contain}
+#cx-p6 .cur3 .odtile{width:min(15vw,56px);height:min(15vw,56px);object-fit:contain}
 #cx-p6 .b8r .odtile,#cx-p6 .odcycle .odtile,#cx-p6 .obanner .odtile{width:34px;height:34px;object-fit:contain}
 #cx-p6 .odr .odtile,#cx-p6 .odmx .odtile,#cx-p6 .odtop3 .odtile{width:40px;height:40px;object-fit:contain}
 #cx-p6 .odcycle{margin-top:8px;font-size:12px;color:#d9bf7a}
