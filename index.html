@@ -1531,7 +1531,7 @@ function odSection(title,arr,labels,marks,cau,calcs){return '<div class="odst-se
 
 /* Ban don + cap GON nhu anh mau 29/12 23:07: mot khung, don 3x2, cap 4x2 (8 o).
    Cap cua cau luon hien sang den (toi da 3), o con lai mo cho du dang ban.
-   Khong ghi he so nhan, o don cau ghi A+1 nho ben trong, cap/o chon mo. */
+   Khong ghi he so nhan, o nao dinh con cau deu sang + ghi A+1 nho ben trong. */
 function odBoard(next,part){
  part=part||[];
  var order=[4,5,1,0,2,3];
@@ -1546,10 +1546,10 @@ function odBoard(next,part){
  }).join('');
  /* ban cap co dinh dung 8 o 4x2 nhu anh mau:
     Cua+Bau, Cop+Tom, Bau+Ga, Tom+Ca / Cua+Ga, Cop+Ca, Bau+Cop, Tom+Cua.
-    Chi 1 con cau A+1 nen cap khong sang khong. Ma: 0 Cop,1 Bau,2 Ga,3 Tom,4 Cua,5 Ca */
+    Cap nao chua con cau A+1 thi sang den. Ma: 0 Cop,1 Bau,2 Ga,3 Tom,4 Cua,5 Ca */
  var fixed=[[4,1],[0,3],[1,2],[3,5],[4,2],[0,5],[1,0],[3,4]];
  var cells=fixed.map(function(f){
-  var la=labels(f[0]),lb=labels(f[1]),on=!!(la.length&&lb.length);
+  var la=labels(f[0]),lb=labels(f[1]),on=!!(la.length||lb.length);
   var vs=on?la.concat(lb).filter(function(x,i,arr){return arr.indexOf(x)===i}).sort().join('+'):'';
   return {a:f[0],b:f[1],vs:vs,on:on};
  });
@@ -1561,11 +1561,11 @@ function odBoard(next,part){
  }).join('');
  /* 7 O CHON o giua nhu anh mau (anh 23:10): pill de len ranh gioi o don.
     Doc: Cua|Ca, Ca|Bau, Cop|Ga, Ga|Tom. Ngang: Cua/Cop, Ca/Ga, Bau/Tom.
-    Chi 1 con cau A+1 nen o chon khong sang khong. */
+    O chon nao ke/dinh con cau A+1 thi sang den. */
  var pickDefs=[['v pv1',4,5],['v pv2',5,1],['v pv3',0,2],['v pv4',2,3],
                ['h ph1',4,0],['h ph2',5,2],['h ph3',1,3]];
  var picks=pickDefs.map(function(d){
-  var la=labels(d[1]),lb=labels(d[2]),on=!!(la.length&&lb.length);
+  var la=labels(d[1]),lb=labels(d[2]),on=!!(la.length||lb.length);
   var vs=on?la.concat(lb).filter(function(x,i,arr){return arr.indexOf(x)===i}).sort().join('+'):'';
   return '<div class="odboard-pick '+d[0]+(on?' on':'')+'" data-pick="'+d[1]+'-'+d[2]+'">'
    +(vs?'<span class="odboard-pickv">'+vs+'</span>':'')+'</div>';
